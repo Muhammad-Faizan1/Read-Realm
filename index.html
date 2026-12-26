@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadRealm — Books, Light Novels, Novels &amp; Comics</title>
+  <meta
+    name="description"
+    content="ReadRealm is a clean digital reading and content platform for Books & Study Materials, Light Novels, Novels, and Comics & Manga."
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Projector-Friendly Animated 2D Line-Art SVG Doodle Wallpaper (28 Doodles) -->
+  <div class="doodle-bg" aria-hidden="true">
+    <svg class="doodle-sprite" aria-hidden="true">
+      <defs>
+        <!-- 1. Open Book -->
+        <symbol id="d-open-book" viewBox="0 0 48 48">
+          <path d="M24 12C19 9 12 9 6 11.5V37C12 34.5 19 34.5 24 38C29 34.5 36 34.5 42 37V11.5C36 9 29 9 24 12Z" />
+          <path d="M24 12V38" />
+          <path d="M11 18H19M11 23H18M11 28H16M29 18H37M30 23H37M32 28H37" />
+        </symbol>
+        <!-- 2. Stacked Books -->
+        <symbol id="d-stacked-books" viewBox="0 0 48 48">
+          <rect x="7" y="29" width="34" height="9" rx="2" />
+          <path d="M13 29V38M35 29V38" />
+          <rect x="10" y="20" width="30" height="9" rx="2" />
+          <path d="M16 20V29M34 20V29" />
+          <rect x="8" y="11" width="28" height="9" rx="2" />
+          <path d="M28 11V24L31 21.5L34 24V11" />
+        </symbol>
+        <!-- 3. Manga / Comic Speech Bubble -->
+        <symbol id="d-speech" viewBox="0 0 48 48">
+          <path d="M9 12H39C41.2 12 43 13.8 43 16V30C43 32.2 41.2 34 39 34H22L13 41V34H9C6.8 34 5 32.2 5 30V16C5 13.8 6.8 12 9 12Z" />
+          <path d="M14 20H34M14 26H27" />
+        </symbol>
+        <!-- 4. Sparkles & Stars -->
+        <symbol id="d-sparkles" viewBox="0 0 48 48">
+          <path d="M22 6L24.8 18.2L37 21L24.8 23.8L22 36L19.2 23.8L7 21L19.2 18.2L22 6Z" />
+          <path d="M37 29L38.4 34.6L44 36L38.4 37.4L37 43L35.6 37.4L30 36L35.6 34.6L37 29Z" />
+          <circle cx="11" cy="36" r="2" />
+        </symbol>
+        <!-- 5. Fountain Pen -->
+        <symbol id="d-pen" viewBox="0 0 48 48">
+          <path d="M35 7L41 13L20 34L8 40L14 28L35 7Z" />
+          <path d="M29 13L35 19" />
+          <path d="M8 40L19 29" />
+          <circle cx="20.5" cy="27.5" r="1.6" />
+        </symbol>
+        <!-- 6. Bookmark Ribbon -->
+        <symbol id="d-bookmark" viewBox="0 0 48 48">
+          <path d="M14 8H34C35.1 8 36 8.9 36 10V40L24 32L12 40V10C12 8.9 12.9 8 14 8Z" />
+          <path d="M24 14L25.5 18.5L30 20L25.5 21.5L24 26L22.5 21.5L18 20L22.5 18.5L24 14Z" />
+        </symbol>
+        <!-- 7. Reading Glasses -->
+        <symbol id="d-glasses" viewBox="0 0 48 48">
+          <circle cx="14.5" cy="27" r="7.5" />
+          <circle cx="33.5" cy="27" r="7.5" />
+          <path d="M22 27C23.2 25.5 24.8 25.5 26 27" />
+          <path d="M7 25L11 15C11.7 13.5 13 13 14.5 13" />
+          <path d="M41 25L37 15C36.3 13.5 35 13 33.5 13" />
+        </symbol>
+        <!-- 8. Scroll / Parchment -->
+        <symbol id="d-scroll" viewBox="0 0 48 48">
+          <path d="M13 11H35C37.2 11 39 12.8 39 15C39 17.2 37.2 19 35 19H33V35C33 37.8 30.8 40 28 40H11C8.8 40 7 38.2 7 36C7 33.8 8.8 32 11 32H13V11Z" />
+          <path d="M13 11C10.8 11 9 12.8 9 15C9 17.2 10.8 19 13 19" />
+          <path d="M18 20H28M18 25H28M18 30H24" />
+        </symbol>
+        <!-- 9. Page Turn Icon -->
+        <symbol id="d-page-turn" viewBox="0 0 48 48">
+          <path d="M11 7H30L39 16V41H11V7Z" />
+          <path d="M30 7V16H39" />
+          <path d="M17 22H33M17 28H33M17 34H26" />
+          <path d="M31 35C34 35 36.5 32.5 36.5 29.5" />
+        </symbol>
+        <!-- 10. Manga Panel Grid -->
+        <symbol id="d-manga-panel" viewBox="0 0 48 48">
+          <rect x="7" y="7" width="34" height="34" rx="2.5" />
+          <path d="M7 22H41M25 7V22M20 22L17 41" />
+          <path d="M12 13L20 16M29 14H36M25 30L36 28M26 35L35 34" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- 9 Vertical Lanes x 2 Doodles/Lane = 18 Non-Overlapping Doodles -->
+    <svg class="doodle doodle--1"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--2"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--3"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--4"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--5"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--6"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--7"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--8"><use href="#d-scroll" /></svg>
+    <svg class="doodle doodle--9"><use href="#d-page-turn" /></svg>
+    <svg class="doodle doodle--10"><use href="#d-manga-panel" /></svg>
+    <svg class="doodle doodle--11"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--12"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--13"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--14"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--15"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--16"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--17"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--18"><use href="#d-page-turn" /></svg>
+  </div>
+
+  <!-- Top Navigation Bar (Hick's Law Clean Layout + Fitt's Law Targets) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="ReadRealm Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.2C9.8 4.6 6.4 4.3 3.5 5.3V18.8C6.4 17.8 9.8 18.1 12 19.7C14.2 18.1 17.6 17.8 20.5 18.8V5.3C17.6 4.3 14.2 4.6 12 6.2Z" />
+              <path d="M12 6.2V19.7" />
+            </svg>
+          </span>
+          <span class="brand-name">ReadRealm</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#section-categories" class="nav-link" data-nav-action="originals">Originals</a>
+          <a href="#section-categories" class="nav-link" data-nav-action="categories">Categories</a>
+          <a href="#section-rankings" class="nav-link" data-nav-action="rankings">Rankings</a>
+          <button type="button" class="nav-link nav-link--btn" data-open-modal="subscription">Subscriptions</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <!-- Expand-the-Same-Element Search Container -->
+        <div class="search-expand" id="search-expand" data-expanded="false">
+          <input
+            type="search"
+            id="header-search-input"
+            class="search-expand__input"
+            placeholder="Search titles, authors, topics..."
+            aria-label="Search ReadRealm catalog"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="search-expand__toggle"
+            id="search-toggle-btn"
+            aria-label="Toggle search"
+            aria-expanded="false"
+            aria-controls="header-search-input"
+          >
+            <span class="icon-morph" data-state="a" aria-hidden="true">
+              <!-- State A: Search -->
+              <svg class="icon-morph__a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20L16.2 16.2" />
+              </svg>
+              <!-- State B: Close -->
+              <svg class="icon-morph__b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6L6 18M6 6L18 18" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Live Search Dropdown -->
+          <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+        </div>
+
+        <!-- Credits & Subscription Tier Badge -->
+        <button
+          type="button"
+          class="pill-btn pill-btn--credits"
+          id="credits-badge-btn"
+          data-open-modal="subscription"
+          title="View subscription plans and credits"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.5V16.5M9.5 10.2C9.5 9 10.6 8.2 12 8.2C13.4 8.2 14.5 9 14.5 10.1C14.5 11.4 13.1 11.8 12 12.1C10.9 12.4 9.5 12.8 9.5 14.1C9.5 15.2 10.6 16 12 16C13.4 16 14.5 15.2 14.5 14" />
+          </svg>
+          <span id="credits-badge-label">Plans</span>
+          <span class="tier-mini-badge" id="tier-mini-badge" hidden></span>
+        </button>
+
+        <!-- Bookmarks Drawer Button -->
+        <button
+          type="button"
+          class="pill-btn pill-btn--ghost"
+          id="bookmarks-open-btn"
+          data-open-modal="bookmarks"
+          aria-label="Open Bookmarks"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 4H18V20L12 15.8L6 20V4Z" />
+          </svg>
+          <span class="hide-sm">Bookmarks</span>
+          <span class="count-chip" id="bookmarks-count-chip" hidden>0</span>
+        </button>
+
+        <!-- Request a Book Button -->
+        <button
+          type="button"
+          class="pill-btn pill-btn--ghost"
+          id="request-book-open-btn"
+          data-open-modal="request-book"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5V19M5 12H19" />
+          </svg>
+          <span class="hide-md">Request a Book</span>
+        </button>
+
+        <!-- Admin Pill (Visible only when user.role === 'admin') -->
+        <a
+          href="admin.html"
+          class="pill-btn pill-btn--admin"
+          id="admin-nav-btn"
+          hidden
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3L4 7V12C4 16.9 7.4 20.6 12 22C16.6 20.6 20 16.9 20 12V7L12 3Z" />
+          </svg>
+          <span>Admin</span>
+        </a>
+
+        <!-- Log In / User Account Pill -->
+        <button
+          type="button"
+          class="pill-btn pill-btn--primary"
+          id="login-open-btn"
+          data-open-modal="login"
+        >
+          <span id="login-btn-label">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    <!-- SECTION 1: Trending & Popular Series -->
+    <section class="content-section" id="section-rankings" aria-labelledby="rankings-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <h1 class="section-title" id="rankings-heading">Trending &amp; Popular</h1>
+            <div class="segmented-toggle" role="tablist" aria-label="Ranking mode">
+              <button
+                type="button"
+                class="segmented-toggle__btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-ranking-mode="trending"
+              >
+                Trending
+              </button>
+              <button
+                type="button"
+                class="segmented-toggle__btn"
+                role="tab"
+                aria-selected="false"
+                data-ranking-mode="popular"
+              >
+                Popular
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="text-link-btn" id="rankings-view-all-btn" aria-expanded="false">
+            <span>View all</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 4.5L13 10L7.5 15.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="card-grid card-grid--ranked" id="rankings-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: "Now on ReadRealm" Dark Navy/Indigo Promo Banner -->
+    <section class="content-section content-section--tight" id="section-promo" aria-label="ReadRealm Subscription Plans Promotion">
+      <div class="container">
+        <button
+          type="button"
+          class="promo-banner"
+          id="promo-banner-btn"
+          data-open-modal="subscription"
+        >
+          <span class="promo-banner__pattern" aria-hidden="true">
+            <svg viewBox="0 0 420 200" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="340" cy="40" r="95" stroke-opacity="0.16" />
+              <circle cx="340" cy="40" r="145" stroke-opacity="0.09" />
+              <path d="M180 20L390 190M240 0L420 145" stroke-opacity="0.1" />
+            </svg>
+          </span>
+
+          <span class="promo-banner__body">
+            <span class="promo-banner__eyebrow">
+              <span class="promo-dot" aria-hidden="true"></span>
+              NOW ON READREALM
+            </span>
+            <span class="promo-banner__title">
+              Read without interruption. Unlock all 3 subscription tiers.
+            </span>
+            <span class="promo-banner__desc">
+              Choose <strong>Starter</strong>, <strong>Pro</strong>, or go <strong>Unlimited</strong> for infinite chapter unlocks and the exclusive <strong>"Request a Book"</strong> curation perk.
+            </span>
+          </span>
+
+          <span class="promo-banner__cta">
+            <span class="promo-cta-pill">
+              <span>Explore Plans</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" />
+              </svg>
+            </span>
+            <span class="promo-tier-hint">Starter · Pro · Unlimited</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Popular Series by Category (Multi-Tier) -->
+    <section class="content-section" id="section-categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header section-header--stack-sm">
+          <div class="section-header__left">
+            <h2 class="section-title" id="categories-heading">Popular Series by Category</h2>
+          </div>
+          <span class="result-meta" id="category-result-count">16 titles</span>
+        </div>
+
+        <!-- Top-Level Category Tabs -->
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Content Categories"></div>
+
+        <!-- Dynamic Sub-Category Pill Filters -->
+        <div class="subcategory-bar" id="subcategory-pills" role="group" aria-label="Sub-category filters"></div>
+
+        <!-- Filtered Series Grid (Clip-Path Wipe Reveal) -->
+        <div class="card-grid card-grid--catalog" id="catalog-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>ReadRealm</strong>
+        <span>Digital reading for Books &amp; Study Materials, Light Novels, Novels &amp; Comics.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" data-open-modal="subscription">Subscriptions</button>
+        <button type="button" class="footer-link" data-open-modal="request-book">Request a Book</button>
+        <button type="button" class="footer-link" data-open-modal="bookmarks">Bookmarks</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Right-Edge "Recently Viewed" Expand-the-Same-Element Dock -->
+  <aside
+    class="recently-viewed-dock"
+    id="recently-viewed-dock"
+    data-expanded="false"
+    aria-label="Recently Viewed Series"
+  >
+    <button
+      type="button"
+      class="rv-tab-trigger"
+      id="rv-toggle-btn"
+      aria-expanded="false"
+      aria-controls="rv-panel-content"
+    >
+      <span class="rv-tab-trigger__dot" id="rv-count-dot" hidden>0</span>
+      <span class="rv-tab-trigger__label">Recently Viewed</span>
+    </button>
+
+    <div class="rv-panel" id="rv-panel-content" aria-hidden="true">
+      <div class="rv-panel__header">
+        <div>
+          <h2 class="rv-panel__title">Recently Viewed</h2>
+          <p class="rv-panel__subtitle">Pick up right where you left off</p>
+        </div>
+        <button
+          type="button"
+          class="icon-close-btn"
+          id="rv-close-btn"
+          aria-label="Collapse Recently Viewed"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="rv-panel__list" id="rv-list"></div>
+
+      <div class="rv-panel__footer" id="rv-footer" hidden>
+        <button type="button" class="text-muted-btn" id="rv-clear-btn">Clear history</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Backdrop Overlay (Focus Staging: backdrop-filter blur) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+  <!-- MODAL 1: Series Detail Modal -->
+  <div
+    class="modal-shell"
+    id="modal-series"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="series-modal-title"
+    hidden
+  >
+    <div class="modal-panel modal-panel--wide">
+      <button type="button" class="icon-close-btn modal-close-corner" data-close-modal aria-label="Close series details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" />
+        </svg>
+      </button>
+      <div id="series-modal-body" class="series-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: On-Site Chapter Reader Modal -->
+  <div
+    class="modal-shell"
+    id="modal-reader"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-chapter-title"
+    hidden
+  >
+    <div class="modal-panel modal-panel--reader">
+      <div class="reader-topbar">
+        <div class="reader-topbar__meta">
+          <span class="reader-series-name" id="reader-series-name"></span>
+          <h2 class="reader-chapter-heading" id="reader-chapter-title"></h2>
+        </div>
+        <div class="reader-topbar__controls">
+          <div class="font-control-group" role="group" aria-label="Reader font size">
+            <button type="button" class="font-btn" id="reader-font-dec" aria-label="Decrease font size">A-</button>
+            <span class="font-size-readout" id="reader-font-value">18px</span>
+            <button type="button" class="font-btn" id="reader-font-inc" aria-label="Increase font size">A+</button>
+          </div>
+          <button type="button" class="pill-btn pill-btn--ghost" id="reader-download-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M5 19H19" />
+            </svg>
+            <span>Download PDF</span>
+          </button>
+          <button type="button" class="icon-close-btn" data-close-modal aria-label="Close reader">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6L18 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <article class="reader-canvas" id="reader-canvas"></article>
+
+      <div class="reader-footer">
+        <button type="button" class="pill-btn pill-btn--ghost" id="reader-prev-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18L9 12L15 6" />
+          </svg>
+          <span>Previous Chapter</span>
+        </button>
+        <span class="reader-progress-pill" id="reader-progress-pill">Chapter 1 of 6</span>
+        <button type="button" class="pill-btn pill-btn--primary" id="reader-next-btn">
+          <span>Next Chapter</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18L15 12L9 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 3-Tier Subscription Modal -->
+  <div
+    class="modal-shell"
+    id="modal-subscription"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sub-modal-title"
+    hidden
+  >
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-tag">MEMBERSHIP PLANS</span>
+          <h2 class="modal-title" id="sub-modal-title">Upgrade your ReadRealm experience</h2>
+          <p class="modal-subtitle">Demo mode: selecting any plan updates your tier and credits immediately.</p>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close subscriptions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="tier-grid" id="subscription-tier-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Request a Book Modal -->
+  <div
+    class="modal-shell"
+    id="modal-request-book"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="req-modal-title"
+    hidden
+  >
+    <div class="modal-panel modal-panel--medium">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-tag">UNLIMITED MEMBER PERK</span>
+          <h2 class="modal-title" id="req-modal-title">Request a Book or Series</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close request a book">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="request-book-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Mock Login / Account Modal -->
+  <div
+    class="modal-shell"
+    id="modal-login"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
+    hidden
+  >
+    <div class="modal-panel modal-panel--narrow">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-tag">READREALM ACCOUNT</span>
+          <h2 class="modal-title" id="login-modal-title">Sign in to ReadRealm</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="login-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER 6: Bookmarks Drawer -->
+  <div
+    class="drawer-shell"
+    id="modal-bookmarks"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookmarks-drawer-title"
+    hidden
+  >
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-tag">YOUR LIBRARY</span>
+          <h2 class="modal-title" id="bookmarks-drawer-title">Bookmarks</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close bookmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="bookmarks-list" id="bookmarks-list"></div>
+    </div>
+  </div>
+
+  <!-- Instant Toast Notification Stack -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
